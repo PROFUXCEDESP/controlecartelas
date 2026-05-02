@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEDESP - Lançamento</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <img src="assets/img/CEDESP.png">
+            <img src="assets/img/CORACAO_COMUNITA...png">
+        </div>
+        <h2 style="color: var(--secondary);">Lançamento Educador</h2>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <form id="formVenda">
+                <label>Nome do Educando</label>
+                <input type="text" id="educando" placeholder="Nome completo" required>
+                
+                <div style="display:flex; gap:10px;">
+                    <div style="flex:1"><label>Curso</label><input type="text" id="curso" placeholder="Ex: Informática" required></div>
+                    <div style="flex:1"><label>Período</label><select id="periodo"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></div>
+                </div>
+
+                <label>Intervalo dos Kits (Ex: 001-010)</label>
+                <input type="text" id="kitNum" required>
+
+                <label>Quantidade Total</label>
+                <input type="number" id="quantidade" value="1" required>
+
+                <label>Forma de Recebimento</label>
+                <select id="pagamento"><option value="Dinheiro">Dinheiro</option><option value="PIX">PIX Institucional</option></select>
+                
+                <div id="preview-container"><span>Tirar Foto Aluno</span></div>
+                <input type="file" id="foto" accept="image/*" capture="user" style="display:none">
+                
+                <button type="submit" id="btnEnviar">Registrar e Enviar</button>
+            </form>
+        </div>
+    </main>
+    <script src="js/professor.js"></script>
+</body>
+</html>

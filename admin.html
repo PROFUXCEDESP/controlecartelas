@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADM - Financeiro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <header class="header"><h2>Conferência ADM</h2></header>
+    <main class="container" id="admin-list"></main>
+
+    <script>
+        const URL_API = "SUA_URL_DEPLOY_AQUI";
+
+        async function loadAdmin() {
+            const res = await fetch(URL_API);
+            const data = await res.json();
+            const list = document.getElementById('admin-list');
+            list.innerHTML = "";
+
+            data.lancamentos.forEach((venda, index) => {
+                if (venda[14] === "PENDENTE") {
+                    const rowId = index + 1;
+                    list.innerHTML += `
+                        <div class="aluno-card" id="row-${rowId}" style="opacity:1">
+                            <div>
+                                <strong>${venda[2]}</strong><br>
+                                R$ ${venda[8]} (${venda[13]})
+                            </div>
+                            <button onclick="confirmar(${rowId})" style="background:var(--success); width:auto; margin-left:auto;">OK</button>
+                        </div>`;
+                }
+            });
+        }
+
+        async function confirmar(rowId) {
+            const btn = document.querySelector(`#row-${rowId} button`);
+            btn.innerText = "...";
+            
+            await fetch(URL_API, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify({ action: "confirmarBaixa", rowId: rowId })
+            });
+            
+            gsap.to(`#row-${rowId}`, { x: 100, opacity: 0, duration: 0.5, onComplete: () => location.reload() });
+        }
+        loadAdmin();
+    </script>
+</body>
+</html>

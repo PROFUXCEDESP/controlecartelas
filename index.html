@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mural de Vendas - CEDESP</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <img src="assets/img/CEDESP.png">
+            <img src="assets/img/CORACAO_COMUNITA...png">
+        </div>
+        <h1 style="color: var(--primary); margin:0;">Mural Festa Junina</h1>
+    </header>
+
+    <main class="container" id="ranking-list">
+        <p style="text-align:center">Carregando Ranking...</p>
+    </main>
+
+    <script>
+        const URL_API = "https://script.google.com/macros/s/AKfycbzbkrN-MQE1cKolstgxpMAPMF_twGGjLNAPk6wAs7mnFQ5axAVFTraid0ImXnEXRk_-/exec";
+        
+        async function loadRanking() {
+            try {
+                const res = await fetch(URL_API);
+                const data = await res.json();
+                const list = document.getElementById('ranking-list');
+                list.innerHTML = "";
+
+                // Acessando a aba Resumo_Ranking (indice 1 do JSON retornado)
+                data.ranking.slice(1).forEach(aluno => {
+                    if(!aluno[0]) return; // Pula linha vazia
+                    
+                    list.innerHTML += `
+                        <div class="aluno-card">
+                            <img src="${aluno[3] || 'https://via.placeholder.com/60'}" class="aluno-foto">
+                            <div class="aluno-info">
+                                <strong style="font-size:1.1rem">${aluno[0]}</strong><br>
+                                <small>${aluno[1]} | <strong>${aluno[2]} kits</strong></small>
+                            </div>
+                            <div style="font-size:22px">${aluno[4]}${aluno[5]}</div>
+                        </div>`;
+                });
+                
+                gsap.to(".aluno-card", { opacity: 1, y: 0, stagger: 0.1, duration: 0.8, ease: "power2.out" });
+            } catch (e) { console.log(e) }
+        }
+        loadRanking();
+    </script>
+</body>
+</html>
